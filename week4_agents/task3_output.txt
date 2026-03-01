@@ -1,0 +1,109 @@
+/Users/chetanjain/Desktop/python/week1/venv/lib/python3.14/site-packages/langchain_core/_api/deprecation.py:25: UserWarning: Core Pydantic V1 functionality isn't compatible with Python 3.14 or greater.
+  from pydantic.v1.fields import FieldInfo as FieldInfoV1
+============================================================
+   AI AGENT WITH TOOLS
+============================================================
+
+  1. Run test tasks (watch agent reason)
+  2. Run single test task
+  3. Interactive mode (chat freely)
+
+Choice: 
+⏳ Initializing agent...
+✅ Agent ready
+
+
+Pick a task:
+  1. Math + Code
+  2. Research + Analysis
+  3. Multi-step reasoning
+  4. Code generation
+  5. Real research task
+
+Choice: 
+============================================================
+TASK: Multi-step reasoning
+============================================================
+
+📝 What is today's date? How many days until December 31st? What day of the week will that be? Calculate this precisely.
+
+------------------------------------------------------------
+
+
+[1m> Entering new AgentExecutor chain...[0m
+Traceback (most recent call last):
+  File "/Users/chetanjain/Desktop/python/week1/week4_agents/main.py", line 127, in <module>
+    main()
+    ~~~~^^
+  File "/Users/chetanjain/Desktop/python/week1/week4_agents/main.py", line 117, in main
+    run_single_task(agent, task["task"], task["label"])
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/chetanjain/Desktop/python/week1/week4_agents/main.py", line 43, in run_single_task
+    result = agent.chat(task)
+  File "/Users/chetanjain/Desktop/python/week1/week4_agents/agent.py", line 106, in chat
+    result = self.executor.invoke({
+        "input": message,
+        "chat_history": history_messages
+    })
+  File "/Users/chetanjain/Desktop/python/week1/venv/lib/python3.14/site-packages/langchain_classic/chains/base.py", line 167, in invoke
+    self._call(inputs, run_manager=run_manager)
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/chetanjain/Desktop/python/week1/venv/lib/python3.14/site-packages/langchain_classic/agents/agent.py", line 1590, in _call
+    next_step_output = self._take_next_step(
+        name_to_tool_map,
+    ...<3 lines>...
+        run_manager=run_manager,
+    )
+  File "/Users/chetanjain/Desktop/python/week1/venv/lib/python3.14/site-packages/langchain_classic/agents/agent.py", line 1290, in _take_next_step
+    list(
+    ~~~~^
+        self._iter_next_step(
+        ^^^^^^^^^^^^^^^^^^^^^
+    ...<5 lines>...
+        ),
+        ^^
+    ),
+    ^
+  File "/Users/chetanjain/Desktop/python/week1/venv/lib/python3.14/site-packages/langchain_classic/agents/agent.py", line 1317, in _iter_next_step
+    output = self._action_agent.plan(
+        intermediate_steps,
+        callbacks=run_manager.get_child() if run_manager else None,
+        **inputs,
+    )
+  File "/Users/chetanjain/Desktop/python/week1/venv/lib/python3.14/site-packages/langchain_classic/agents/agent.py", line 557, in plan
+    for chunk in self.runnable.stream(inputs, config={"callbacks": callbacks}):
+                 ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/chetanjain/Desktop/python/week1/venv/lib/python3.14/site-packages/langchain_core/runnables/base.py", line 3534, in stream
+    yield from self.transform(iter([input]), config, **kwargs)
+  File "/Users/chetanjain/Desktop/python/week1/venv/lib/python3.14/site-packages/langchain_core/runnables/base.py", line 3520, in transform
+    yield from self._transform_stream_with_config(
+    ...<4 lines>...
+    )
+  File "/Users/chetanjain/Desktop/python/week1/venv/lib/python3.14/site-packages/langchain_core/runnables/base.py", line 2326, in _transform_stream_with_config
+    chunk: Output = context.run(next, iterator)
+                    ~~~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "/Users/chetanjain/Desktop/python/week1/venv/lib/python3.14/site-packages/langchain_core/runnables/base.py", line 3486, in _transform
+    yield from final_pipeline
+  File "/Users/chetanjain/Desktop/python/week1/venv/lib/python3.14/site-packages/langchain_core/runnables/base.py", line 1544, in transform
+    for ichunk in input:
+                  ^^^^^
+  File "/Users/chetanjain/Desktop/python/week1/venv/lib/python3.14/site-packages/langchain_core/runnables/base.py", line 5911, in transform
+    yield from self.bound.transform(
+    ...<3 lines>...
+    )
+  File "/Users/chetanjain/Desktop/python/week1/venv/lib/python3.14/site-packages/langchain_core/runnables/base.py", line 1562, in transform
+    yield from self.stream(final, config, **kwargs)
+  File "/Users/chetanjain/Desktop/python/week1/venv/lib/python3.14/site-packages/langchain_core/language_models/chat_models.py", line 540, in stream
+    for chunk in self._stream(input_messages, stop=stop, **kwargs):
+                 ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/chetanjain/Desktop/python/week1/venv/lib/python3.14/site-packages/langchain_groq/chat_models.py", line 657, in _stream
+    for chunk in self.client.create(messages=message_dicts, **params):
+                 ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/chetanjain/Desktop/python/week1/venv/lib/python3.14/site-packages/groq/_streaming.py", line 46, in __iter__
+    for item in self._iterator:
+                ^^^^^^^^^^^^^^
+  File "/Users/chetanjain/Desktop/python/week1/venv/lib/python3.14/site-packages/groq/_streaming.py", line 91, in __stream__
+    raise APIError(
+    ...<3 lines>...
+    )
+groq.APIError: Failed to call a function. Please adjust your prompt. See 'failed_generation' for more details.

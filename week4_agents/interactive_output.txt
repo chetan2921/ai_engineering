@@ -1,0 +1,95 @@
+/Users/chetanjain/Desktop/python/week1/venv/lib/python3.14/site-packages/langchain_core/_api/deprecation.py:25: UserWarning: Core Pydantic V1 functionality isn't compatible with Python 3.14 or greater.
+  from pydantic.v1.fields import FieldInfo as FieldInfoV1
+Traceback (most recent call last):
+  File "/Users/chetanjain/Desktop/python/week1/week4_agents/main.py", line 2, in <module>
+    from agent import AgentWithMemory
+  File "/Users/chetanjain/Desktop/python/week1/week4_agents/agent.py", line 5, in <module>
+    from langchain_classic.agents import create_tool_calling_agent, AgentExecutor
+  File "/Users/chetanjain/Desktop/python/week1/venv/lib/python3.14/site-packages/langchain_classic/agents/__init__.py", line 27, in <module>
+    from langchain_classic.agents.agent_toolkits.vectorstore.base import (
+    ...<2 lines>...
+    )
+  File "/Users/chetanjain/Desktop/python/week1/venv/lib/python3.14/site-packages/langchain_classic/agents/agent_toolkits/__init__.py", line 24, in <module>
+    from langchain_classic.agents.agent_toolkits.conversational_retrieval.openai_functions import (  # noqa: E501
+        create_conversational_retrieval_agent,
+    )
+  File "/Users/chetanjain/Desktop/python/week1/venv/lib/python3.14/site-packages/langchain_classic/agents/agent_toolkits/conversational_retrieval/openai_functions.py", line 9, in <module>
+    from langchain_classic.agents.openai_functions_agent.agent_token_buffer_memory import (
+        AgentTokenBufferMemory,
+    )
+  File "/Users/chetanjain/Desktop/python/week1/venv/lib/python3.14/site-packages/langchain_classic/agents/openai_functions_agent/agent_token_buffer_memory.py", line 13, in <module>
+    from langchain_classic.memory.chat_memory import BaseChatMemory
+  File "/Users/chetanjain/Desktop/python/week1/venv/lib/python3.14/site-packages/langchain_classic/memory/__init__.py", line 25, in <module>
+    from langchain_classic.memory.vectorstore_token_buffer_memory import (
+        ConversationVectorStoreTokenBufferMemory,  # avoid circular import
+    )
+  File "/Users/chetanjain/Desktop/python/week1/venv/lib/python3.14/site-packages/langchain_classic/memory/vectorstore_token_buffer_memory.py", line 23, in <module>
+    from langchain_classic.text_splitter import RecursiveCharacterTextSplitter
+  File "/Users/chetanjain/Desktop/python/week1/venv/lib/python3.14/site-packages/langchain_classic/text_splitter.py", line 3, in <module>
+    from langchain_text_splitters import (
+    ...<5 lines>...
+    )
+  File "/Users/chetanjain/Desktop/python/week1/venv/lib/python3.14/site-packages/langchain_text_splitters/__init__.py", line 39, in <module>
+    from langchain_text_splitters.sentence_transformers import (
+        SentenceTransformersTokenTextSplitter,
+    )
+  File "/Users/chetanjain/Desktop/python/week1/venv/lib/python3.14/site-packages/langchain_text_splitters/sentence_transformers.py", line 11, in <module>
+    from sentence_transformers import (  # type: ignore[import-not-found, unused-ignore]
+        SentenceTransformer,
+    )
+  File "/Users/chetanjain/Desktop/python/week1/venv/lib/python3.14/site-packages/sentence_transformers/__init__.py", line 10, in <module>
+    from sentence_transformers.backend import (
+    ...<3 lines>...
+    )
+  File "/Users/chetanjain/Desktop/python/week1/venv/lib/python3.14/site-packages/sentence_transformers/backend/__init__.py", line 5, in <module>
+    from .quantize import export_dynamic_quantized_onnx_model, export_static_quantized_openvino_model
+  File "/Users/chetanjain/Desktop/python/week1/venv/lib/python3.14/site-packages/sentence_transformers/backend/quantize.py", line 7, in <module>
+    from sentence_transformers.util import disable_datasets_caching, is_datasets_available
+  File "/Users/chetanjain/Desktop/python/week1/venv/lib/python3.14/site-packages/sentence_transformers/util/__init__.py", line 15, in <module>
+    from .retrieval import (
+    ...<5 lines>...
+    )
+  File "/Users/chetanjain/Desktop/python/week1/venv/lib/python3.14/site-packages/sentence_transformers/util/retrieval.py", line 14, in <module>
+    from .similarity import cos_sim
+  File "/Users/chetanjain/Desktop/python/week1/venv/lib/python3.14/site-packages/sentence_transformers/util/similarity.py", line 5, in <module>
+    from sklearn.metrics import pairwise_distances
+  File "/Users/chetanjain/Desktop/python/week1/venv/lib/python3.14/site-packages/sklearn/__init__.py", line 70, in <module>
+    from sklearn.base import clone  # noqa: E402
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/chetanjain/Desktop/python/week1/venv/lib/python3.14/site-packages/sklearn/base.py", line 19, in <module>
+    from sklearn.utils._metadata_requests import _MetadataRequester, _routing_enabled
+  File "/Users/chetanjain/Desktop/python/week1/venv/lib/python3.14/site-packages/sklearn/utils/__init__.py", line 9, in <module>
+    from sklearn.utils._chunking import gen_batches, gen_even_slices
+  File "/Users/chetanjain/Desktop/python/week1/venv/lib/python3.14/site-packages/sklearn/utils/_chunking.py", line 11, in <module>
+    from sklearn.utils._param_validation import Interval, validate_params
+  File "/Users/chetanjain/Desktop/python/week1/venv/lib/python3.14/site-packages/sklearn/utils/_param_validation.py", line 17, in <module>
+    from sklearn.utils.validation import _is_arraylike_not_scalar
+  File "/Users/chetanjain/Desktop/python/week1/venv/lib/python3.14/site-packages/sklearn/utils/validation.py", line 24, in <module>
+    from sklearn.utils._array_api import (
+    ...<6 lines>...
+    )
+  File "/Users/chetanjain/Desktop/python/week1/venv/lib/python3.14/site-packages/sklearn/utils/_array_api.py", line 20, in <module>
+    from sklearn.utils.fixes import parse_version
+  File "/Users/chetanjain/Desktop/python/week1/venv/lib/python3.14/site-packages/sklearn/utils/fixes.py", line 16, in <module>
+    import scipy.stats
+  File "/Users/chetanjain/Desktop/python/week1/venv/lib/python3.14/site-packages/scipy/stats/__init__.py", line 628, in <module>
+    from ._stats_py import *
+  File "/Users/chetanjain/Desktop/python/week1/venv/lib/python3.14/site-packages/scipy/stats/_stats_py.py", line 49, in <module>
+    from . import distributions
+  File "/Users/chetanjain/Desktop/python/week1/venv/lib/python3.14/site-packages/scipy/stats/distributions.py", line 10, in <module>
+    from . import _continuous_distns
+  File "/Users/chetanjain/Desktop/python/week1/venv/lib/python3.14/site-packages/scipy/stats/_continuous_distns.py", line 2159, in <module>
+    expon = expon_gen(a=0.0, name='expon')
+  File "/Users/chetanjain/Desktop/python/week1/venv/lib/python3.14/site-packages/scipy/stats/_distn_infrastructure.py", line 1902, in __init__
+    self._construct_argparser(meths_to_inspect=[self._pdf, self._cdf],
+    ~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                              locscale_in='loc=0, scale=1',
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                              locscale_out='loc, scale')
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/chetanjain/Desktop/python/week1/venv/lib/python3.14/site-packages/scipy/stats/_distn_infrastructure.py", line 789, in _construct_argparser
+    shapes_args = _getfullargspec(meth)  # NB does not contain self
+  File "/Users/chetanjain/Desktop/python/week1/venv/lib/python3.14/site-packages/scipy/_lib/_util.py", line 562, in getfullargspec_no_self
+    p.default for p in sig.parameters.values()
+                       ~~~~~~~~~~~~~~~~~~~~~^^
+KeyboardInterrupt

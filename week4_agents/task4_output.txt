@@ -1,0 +1,54 @@
+/Users/chetanjain/Desktop/python/week1/venv/lib/python3.14/site-packages/langchain_core/_api/deprecation.py:25: UserWarning: Core Pydantic V1 functionality isn't compatible with Python 3.14 or greater.
+  from pydantic.v1.fields import FieldInfo as FieldInfoV1
+============================================================
+   AI AGENT WITH TOOLS
+============================================================
+
+  1. Run test tasks (watch agent reason)
+  2. Run single test task
+  3. Interactive mode (chat freely)
+
+Choice: 
+⏳ Initializing agent...
+✅ Agent ready
+
+
+Pick a task:
+  1. Math + Code
+  2. Research + Analysis
+  3. Multi-step reasoning
+  4. Code generation
+  5. Real research task
+
+Choice: 
+============================================================
+TASK: Code generation
+============================================================
+
+📝 Write and execute Python code that generates the first 20 Fibonacci numbers, then finds which ones are also prime numbers
+
+------------------------------------------------------------
+
+
+[1m> Entering new AgentExecutor chain...[0m
+[32;1m[1;3m
+Invoking: `python_repl` with `{'code': 'def is_prime(n):\n    if n <= 1:\n        return False\n    if n <= 3:\n        return True\n    if n % 2 == 0 or n % 3 == 0:\n        return False\n    i = 5\n    while i * i <= n:\n        if n % i == 0 or n % (i + 2) == 0:\n            return False\n        i += 6\n    return True\n\ndef fibonacci(n):\n    fib_sequence = [0, 1]\n    while len(fib_sequence) < n:\n        fib_sequence.append(fib_sequence[-1] + fib_sequence[-2])\n    return fib_sequence\n\ndef find_fib_primes(n):\n    fib_numbers = fibonacci(n)\n    fib_primes = [num for num in fib_numbers if is_prime(num)]\n    return fib_primes\n\nprint(fibonacci(20))\nprint(find_fib_primes(20))'}`
+
+
+[0m[33;1m[1;3m[0, 1, 1, 2, 3, 5, 8, 13, 21, 34, 55, 89, 144, 233, 377, 610, 987, 1597, 2584, 4181]
+[2, 3, 5, 13, 89, 233, 1597]
+[0m[32;1m[1;3mThe first 20 Fibonacci numbers are: [0, 1, 1, 2, 3, 5, 8, 13, 21, 34, 55, 89, 144, 233, 377, 610, 987, 1597, 2584, 4181]
+
+The Fibonacci numbers that are also prime numbers are: [2, 3, 5, 13, 89, 233, 1597][0m
+
+[1m> Finished chain.[0m
+
+============================================================
+FINAL ANSWER:
+============================================================
+The first 20 Fibonacci numbers are: [0, 1, 1, 2, 3, 5, 8, 13, 21, 34, 55, 89, 144, 233, 377, 610, 987, 1597, 2584, 4181]
+
+The Fibonacci numbers that are also prime numbers are: [2, 3, 5, 13, 89, 233, 1597]
+
+🔧 Tools used (1 steps):
+  → python_repl: {'code': 'def is_prime(n):\n    if n <= 1:\n        return False\n    if n <= 3:...
